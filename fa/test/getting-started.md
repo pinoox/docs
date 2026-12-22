@@ -28,6 +28,12 @@ php pinoox test
 # یک اپ مشخص
 php pinoox test com_my_shop
 
+# تست چند اپ مرتبط به ترتیب وابستگی
+php pinoox test --apps=com_acme_account,com_acme_catalog,com_acme_market
+
+# تست همه اپ‌ها (بدون تست‌های هسته platform)
+php pinoox test --all --apps-only
+
 # فیلتر بر اساس نام تست
 php pinoox test com_my_shop -f login
 php pinoox test -f UserSystem
@@ -84,6 +90,17 @@ beforeEach(function () {
 ```
 
 تابع `appPackage()` اپ فعال را برای helperها و تشخیص خودکار تنظیم می‌کند.
+
+### فایل bootstrap مشترک برای تست اپ‌ها
+
+نیازی نیست در هر اپ یک `tests/bootstrap.php` طولانی کپی کنید. اگر اپ فایل `tests/bootstrap.php` نداشته باشد، `php pinoox test` خودکار از `pincore/tests/app-bootstrap.php` استفاده می‌کند. در صورت نیاز به فایل صریح در اپ، دو خط کافی است:
+
+```php
+<?php
+
+$appDir = dirname(__DIR__);
+require dirname(__DIR__, 3) . '/pincore/tests/app-bootstrap.php';
+```
 
 ---
 

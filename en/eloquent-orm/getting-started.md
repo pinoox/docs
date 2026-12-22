@@ -99,6 +99,18 @@ public function getConnectionName()
 }
 ```
 
+If a model lives outside `App\{package}\` (for example in a shared Composer library) or you want to pin cross-app table ownership explicitly without overriding `getConnectionName()`, set `protected ?string $package`:
+
+```php
+use Pinoox\Component\Database\Model;
+
+class SharedProductModel extends Model
+{
+    protected ?string $package = 'com_acme_catalog';
+    protected $table = 'products';
+}
+```
+
 For manual queries:
 
 ```php

@@ -29,6 +29,29 @@ pinx migrate:create posts
 pinx migrate
 ```
 
+### مایگریشن چنداپه به ترتیب وابستگی (`depends`)
+
+در پلتفرم چنداپ می‌توانید مایگریشن چندین اپ را یکجا و به ترتیب توپولوژیک وابستگی‌ها اجرا یا بررسی کنید:
+
+```bash
+# اجرای مایگریشن platform + همه اپ‌ها به ترتیب وابستگی
+php pinoox migrate --all
+php pinoox migrate all
+
+# اجرای مایگریشن فقط اپ‌های مشخص به ترتیب وابستگی
+php pinoox migrate --apps=com_acme_account,com_acme_catalog,com_acme_market
+
+# مشاهده وضعیت مایگریشن کل اپ‌ها در یک جدول واحد
+php pinoox migrate:status --all
+php pinoox migrate:status --apps=com_acme_account,com_acme_market
+
+# ریست به ترتیب معکوس وابستگی (اول اپ‌های وابسته، آخر پایه و platform)
+php pinoox migrate --all --reset
+
+# ادامه اجرا در صورت خطای یکی از پکیج‌ها
+php pinoox migrate --all --continue-on-error
+```
+
 فایل ساخته‌شده را باز کنید، ستون‌ها را بنویسید، بعد migrate را اجرا کنید. تاریخچه در جدول `history` پلتفرم (`pinx_history`) به‌ازای هر پکیج ذخیره می‌شود.
 
 alias ساخت: `mg:create`، `mg:make`، `make:migration`.

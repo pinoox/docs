@@ -72,6 +72,23 @@ class ProductApiController extends ApiController
 
 ---
 
+## Throwing `ApiException` (automatic JSON error responses)
+
+Instead of returning error responses manually from deep inside services or writing a custom exception flow per app, throw **`Pinoox\Component\Http\Api\ApiException`**. Pinoox's `ExceptionListener` catches it automatically and renders the standard `ApiResponse::error()` JSON envelope with the matching HTTP status code:
+
+```php
+use Pinoox\Component\Http\Api\ApiException;
+
+throw ApiException::notFound('Product not found.', 'PRODUCT_NOT_FOUND');
+throw ApiException::forbidden('Access denied.');
+throw ApiException::conflict('Slug already exists.', 'DUPLICATE_SLUG', ['field' => 'slug']);
+throw ApiException::unprocessable('Invalid payload.', details: ['price' => ['Must be positive']]);
+```
+
+Available factory helpers: `badRequest()` (400), `unauthorized()` (401), `forbidden()` (403), `notFound()` (404), `conflict()` (409), `unprocessable()` (422), `tooManyRequests()` (429), and `serverError()` (500).
+
+---
+
 ## `json()` on base controller
 
 ```php

@@ -113,6 +113,36 @@ preset های تک‌کلمه‌ای. در `app.php` به‌صورت `'transport
 
 ---
 
+## ارث‌بری خودکار `auth.client` از اپ ارائه‌دهنده
+
+وقتی یک اپ مصرف‌کننده احراز هویت را از طریق `transport` به اپ دیگری واگذار می‌کند (مثلاً `'transport' => ['user' => 'com_acme_account']`)، **`AuthConfig::forClient()`** به‌طور خودکار تنظیمات `auth.client` (مانند `loginUrl`، `baseUrl`، `endpoints`) را از اپ ارائه‌دهنده به ارث می‌برد و `strategy` را به‌صورت پیش‌فرض روی `'remote'` قرار می‌دهد.
+
+اپ ارائه‌دهنده (`com_acme_account/app.php`):
+
+```php
+'auth' => [
+    'mode' => 'jwt',
+    'key' => 'acme_ecosystem',
+    'client' => [
+        'loginUrl' => '/account/login',
+        'baseUrl' => '/account/api/v1/auth',
+        'endpoints' => ['login' => 'login', 'logout' => 'logout', 'me' => 'get'],
+    ],
+],
+```
+
+اپ مصرف‌کننده (`com_acme_shop/app.php`) — بدون نیاز به تکرار `mode`، `key`، `baseUrl` یا `endpoints`:
+
+```php
+'depends' => ['com_acme_account'],
+'transport' => [
+    'user' => 'com_acme_account',
+],
+// اختیاری: فقط فیلد موردنظر را override کنید، یا با 'auth' => ['client' => false] غیرفعال نمایید
+```
+
+---
+
 ## API کد
 
 ```php

@@ -161,10 +161,21 @@ Short aliases like `manager` or `welcome` are **not** accepted — use full pack
 | Option | Description |
 |--------|-------------|
 | `--apps` | Comma-separated package list (for scripts / CI) |
+| `--all` | Target all apps with frontend themes (`dev:apps`, `build`, `install`) |
+| `--continue-on-error` | Keep going when one app fails during multi-app `build` or `install` |
 | `--serve-host` | PHP dev server host |
 | `--serve-port` | PHP dev server port (default `8000`) |
 | `--fix-vite` | Auto-wire `vite.config.js` for each theme |
 | `--no-install` | Skip npm install |
+
+Batch build or install across multiple apps (ordered by `depends`):
+
+```bash
+php pinoox fe:install --all
+php pinoox fe:build --all
+php pinoox fe:build --apps=com_acme_account,com_acme_market --continue-on-error
+php pinoox fe dev:apps --all
+```
 
 The CLI prints one URL per app and prefixes Vite logs (`[manager]`, `[welcome]`, …). **Ctrl+C** stops PHP and all Vite processes.
 
@@ -220,14 +231,16 @@ Supported values: `npm` (default), `bun`, `pnpm`, `yarn`.
 | `php pinoox fe build` | `bun run build` |
 | `php pinoox deps install` (npm targets) | `bun install --frozen-lockfile` when `bun.lock` exists |
 
-When the env var is **unset**, Pinoox auto-detects from lockfiles in the theme folder:
+When the env var is **unset**, Pinoox auto-detects from lockfiles in the theme folder (and walks up to an enclosing JS monorepo workspace root such as `pnpm-workspace.yaml` or a root `package.json` with `"workspaces"`):
 
-| Lockfile | Manager |
-|----------|---------|
+| Lockfile / Workspace | Manager |
+|----------------------|---------|
 | `bun.lock` / `bun.lockb` | bun |
-| `pnpm-lock.yaml` | pnpm |
+| `pnpm-lock.yaml` / `pnpm-workspace.yaml` | pnpm |
 | `yarn.lock` | yarn |
 | (none) | npm |
+
+When a workspace root is detected, `fe:install` and `needsNpmInstall()` also respect workspace-hoisted `node_modules` and the workspace root lockfile.
 
 **Bun setup:** install [Bun](https://bun.sh), run `bun install` once in the theme folder, then `php pinoox dev {theme}` or `pinx dev`. Theme `package.json` scripts stay the same — only the runner changes.
 

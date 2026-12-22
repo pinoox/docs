@@ -73,6 +73,54 @@ protected function exit(Request $request, Route $route)
 
 ---
 
+## Flowهای آماده هسته (`BootstrapFlow` و `ApiAuthFlow`)
+
+پینوکس دو Flow آماده در هسته دارد تا نیازی به تکرار کدهای پایه در هر اپ نباشد:
+
+| کلاس | alias آماده | کاربرد |
+|------|-------------|--------|
+| `Pinoox\Flow\BootstrapFlow` | `bootstrap` | بوت کردن `Auth` و پر کردن `View::set('bootstrap', PinooxScriptHelper::bootstrap(...))` با زبان اپ |
+| `Pinoox\Flow\ApiAuthFlow` | `api.auth` | بوت کردن `Auth` و برگرداندن خطای استاندارد `ApiResponse` (`401 ACCESS_DENIED` / `403 FORBIDDEN`) |
+
+استفاده مستقیم از `BootstrapFlow` در `app.php`:
+
+```php
+use Pinoox\Flow\BootstrapFlow;
+
+return [
+    'flow' => [
+        BootstrapFlow::class,
+    ],
+];
+```
+
+اگر نیاز به افزودن فیلد اضافه در `window.__PINOOX__` دارید، از `BootstrapFlow` ارث‌بری کرده و فقط `bootstrapProps()` را override کنید:
+
+```php
+namespace App\com_acme_shop\Flow;
+
+use Pinoox\Component\Http\Request;
+use Pinoox\Flow\BootstrapFlow as CoreBootstrapFlow;
+
+class BootFlow extends CoreBootstrapFlow
+{
+    protected function bootstrapProps(Request $request): array
+    {
+        return array_merge(parent::bootstrapProps($request), [
+            'direction' => 'rtl',
+        ]);
+    }
+}
+```
+
+برای روت‌های API محافظت‌شده، مستقیم از alias آماده `api.auth` استفاده کنید:
+
+```php
+['method' => 'GET', 'uri' => '/orders', 'action' => [OrderController::class, 'index'], 'flow' => ['api.auth']]
+```
+
+---
+
 ## Flow سفارشی با handle()
 
 در صورت نیاز می‌توانید مستقیم **`handle(Request $request, Closure $next)`** را override کنید:

@@ -73,6 +73,54 @@ protected function exit(Request $request, Route $route)
 
 ---
 
+## Built-in reusable Flows (`BootstrapFlow` & `ApiAuthFlow`)
+
+Pinoox ships two ready-to-use flows so you do not have to copy the same boilerplate into every app:
+
+| Class | Built-in alias | Purpose |
+|-------|----------------|---------|
+| `Pinoox\Flow\BootstrapFlow` | `bootstrap` | Resets/boots `Auth` and populates `View::set('bootstrap', PinooxScriptHelper::bootstrap(...))` with the app locale |
+| `Pinoox\Flow\ApiAuthFlow` | `api.auth` | Boots `Auth` and returns standard `ApiResponse` JSON errors (`401 ACCESS_DENIED` / `403 FORBIDDEN`) |
+
+Use `BootstrapFlow` directly in `app.php`:
+
+```php
+use Pinoox\Flow\BootstrapFlow;
+
+return [
+    'flow' => [
+        BootstrapFlow::class,
+    ],
+];
+```
+
+To add extra props to `window.__PINOOX__`, extend `BootstrapFlow` and override `bootstrapProps()`:
+
+```php
+namespace App\com_acme_shop\Flow;
+
+use Pinoox\Component\Http\Request;
+use Pinoox\Flow\BootstrapFlow as CoreBootstrapFlow;
+
+class BootFlow extends CoreBootstrapFlow
+{
+    protected function bootstrapProps(Request $request): array
+    {
+        return array_merge(parent::bootstrapProps($request), [
+            'direction' => 'rtl',
+        ]);
+    }
+}
+```
+
+For protected JSON API routes, attach the built-in `api.auth` alias directly without writing a custom `AuthFlow` subclass:
+
+```php
+['method' => 'GET', 'uri' => '/orders', 'action' => [OrderController::class, 'index'], 'flow' => ['api.auth']]
+```
+
+---
+
 ## Custom Flow with `handle()`
 
 When needed, override **`handle(Request $request, Closure $next)`** directly:

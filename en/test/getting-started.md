@@ -28,6 +28,12 @@ php pinoox test
 # A specific app
 php pinoox test com_my_shop
 
+# Multiple related apps in dependency order
+php pinoox test --apps=com_acme_account,com_acme_catalog,com_acme_market
+
+# All app tests (skipping core platform tests)
+php pinoox test --all --apps-only
+
 # Filter by test name
 php pinoox test com_my_shop -f login
 php pinoox test -f UserSystem
@@ -84,6 +90,17 @@ beforeEach(function () {
 ```
 
 The `appPackage()` helper sets the active app for helpers and auto-detection.
+
+### Reusable app test bootstrap
+
+Apps do not need to duplicate a 40-line `tests/bootstrap.php`. When an app omits `tests/bootstrap.php`, `php pinoox test` automatically uses `pincore/tests/app-bootstrap.php`. If you want an explicit `tests/bootstrap.php` (for IDE / standalone Pest runs), two lines are enough:
+
+```php
+<?php
+
+$appDir = dirname(__DIR__);
+require dirname(__DIR__, 3) . '/pincore/tests/app-bootstrap.php';
+```
 
 ---
 

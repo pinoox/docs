@@ -225,6 +225,38 @@ pinx dev --port=8002
 
 ---
 
+## دستورات Workspace چنداپه (`pinx ws:*`)
+
+وقتی چند اپلیکیشن پینوکس کنار هم در یک پوشه قرار دارند (یا داخل پوشه `apps/` یک پلتفرم)، `pinx` به‌طور خودکار Workspace را تشخیص می‌دهد و امکان بررسی و اجرای دستورات به ترتیب توپولوژیک `depends` را فراهم می‌کند:
+
+```bash
+# لیست اپ‌های Workspace همراه با نسخه، استک فرانت‌اند، depends و transport
+pinx ws:ls
+pinx workspace:list --json
+
+# بررسی گراف وابستگی‌ها، ترتیب اجرا، وابستگی‌های گمشده یا چرخه‌ای و لینک‌های transport
+pinx ws:deps
+pinx workspace:deps --json
+
+# اجرای یک دستور روی همه (یا زیرمجموعه‌ای از) اپ‌ها به ترتیب وابستگی
+pinx ws:run test
+pinx ws:run --dry-run migrate
+pinx ws:run --apps=com_app_a,com_app_b --reverse --shell -- git status -s
+pinx ws:run --shell --theme -- pnpm build
+```
+
+در صورت نیاز می‌توانید یک فایل اختیاری `pinx.workspace.json` در ریشه Workspace قرار دهید:
+
+```json
+{
+  "apps": ["com_acme_*"]
+}
+```
+
+میانبرهای رایج `pinx` (`pinx migrate:st`، `pinx fe:b`، `pinx fe:i`، `pinx fe:dev:apps`، `pinx dr`، `pinx app:deps`) در محیط پلتفرم نیز به‌طور خودکار به دستور معادل `php pinoox` تبدیل و فوروارد می‌شوند.
+
+---
+
 ## انتشار برای production
 
 پکیج `.pinx` بسازید و روی هاست **پلتفرم پینوکس** نصب کنید.

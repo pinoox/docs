@@ -161,10 +161,21 @@ php pinoox fe dev:apps --apps=com_pinoox_manager,com_pinoox_welcome
 | Option | Description |
 |--------|-------------|
 | `--apps` | لیست package با کاما (برای اسکریپت / CI) |
+| `--all` | اجرا روی همه اپ‌های دارای تم فرانت‌اند (`dev:apps`، `build`، `install`) |
+| `--continue-on-error` | ادامه اجرا روی سایر اپ‌ها در صورت خطای یک اپ در `build` / `install` |
 | `--serve-host` | host سرور dev PHP |
 | `--serve-port` | port سرور dev PHP (پیش‌فرض `8000`) |
 | `--fix-vite` | اتصال خودکار `vite.config.js` برای هر تم |
 | `--no-install` | رد کردن npm install |
+
+نصب یا بیلد یکجای فرانت‌اند چند اپ (به ترتیب `depends`):
+
+```bash
+php pinoox fe:install --all
+php pinoox fe:build --all
+php pinoox fe:build --apps=com_acme_account,com_acme_market --continue-on-error
+php pinoox fe dev:apps --all
+```
 
 CLI برای هر اپ یک URL چاپ می‌کند و لاگ Vite را با پیشوند می‌نویسد (`[manager]`، `[welcome]`، …). **Ctrl+C** سرور PHP و همه پروسه‌های Vite را متوقف می‌کند.
 
@@ -220,14 +231,16 @@ PINOOX_JS_PACKAGE_MANAGER=bun
 | `php pinoox fe build` | `bun run build` |
 | `php pinoox deps install` (اهداف npm) | `bun install --frozen-lockfile` وقتی `bun.lock` وجود دارد |
 
-وقتی env **تنظیم نشده** باشد، پینوکس از lockfileهای پوشه تم تشخیص می‌دهد:
+وقتی env **تنظیم نشده** باشد، پینوکس از lockfileهای پوشه تم (و در صورت وجود، از ریشه Workspace مونوپروژه مثل `pnpm-workspace.yaml` یا `package.json` دارای `"workspaces"`) تشخیص می‌دهد:
 
-| Lockfile | Manager |
-|----------|---------|
+| Lockfile / Workspace | Manager |
+|----------------------|---------|
 | `bun.lock` / `bun.lockb` | bun |
-| `pnpm-lock.yaml` | pnpm |
+| `pnpm-lock.yaml` / `pnpm-workspace.yaml` | pnpm |
 | `yarn.lock` | yarn |
 | (هیچ‌کدام) | npm |
+
+در حالت Workspace، دستورات `fe:install` و بررسی `needsNpmInstall()` به‌طور خودکار `node_modules` و lockfile ریشه Workspace را هم پشتیبانی می‌کنند.
 
 **راه‌اندازی bun:** [Bun](https://bun.sh) را نصب کنید، یک‌بار `bun install` در پوشه تم بزنید، سپس `php pinoox dev {theme}` یا `pinx dev`. اسکریپت‌های `package.json` تم همان می‌مانند — فقط runner عوض می‌شود.
 

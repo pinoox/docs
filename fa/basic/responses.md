@@ -72,6 +72,23 @@ class ProductApiController extends ApiController
 
 ---
 
+## پرتاب `ApiException` (تبدیل خودکار به پاسخ JSON خطا)
+
+به‌جای برگرداندن دستی پاسخ خطا از لایه‌های داخلی سرویس یا نوشتن `ExceptionFlow` اختصاصی در هر اپ، مستقیم **`Pinoox\Component\Http\Api\ApiException`** پرتاب کنید. `ExceptionListener` هسته آن را خودکار می‌گیرد و در قالب استاندارد `ApiResponse::error()` با همان HTTP status برمی‌گرداند:
+
+```php
+use Pinoox\Component\Http\Api\ApiException;
+
+throw ApiException::notFound('محصول یافت نشد.', 'PRODUCT_NOT_FOUND');
+throw ApiException::forbidden('دسترسی غیرمجاز است.');
+throw ApiException::conflict('این اسلاگ قبلاً ثبت شده است.', 'DUPLICATE_SLUG', ['field' => 'slug']);
+throw ApiException::unprocessable('اطلاعات نامعتبر است.', details: ['price' => ['مقدار باید مثبت باشد']]);
+```
+
+متدهای کمکی آماده: `badRequest()` (400)، `unauthorized()` (401)، `forbidden()` (403)، `notFound()` (404)، `conflict()` (409)، `unprocessable()` (422)، `tooManyRequests()` (429) و `serverError()` (500).
+
+---
+
 ## متد json() در کنترلر پایه
 
 ```php

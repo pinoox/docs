@@ -239,6 +239,27 @@ if (use_app('com_sms_gateway')->exists()) {
 
 ---
 
+## بررسی گراف وابستگی‌ها (`app:deps` و `doctor`)
+
+برای مشاهده `depends`، وابستگان معکوس (`Required by`)، لینک‌های `transport` و ترتیب توپولوژیک نصب/مایگریشن از CLI استفاده کنید:
+
+```bash
+php pinoox app:deps
+php pinoox app:deps com_my_addon
+php pinoox app:deps --json
+```
+
+اگر وابستگی اجباری گمشده/قدیمی باشد، اپ مقصد `transport` نصب نباشد یا وابستگی چرخه‌ای وجود داشته باشد، دستور `app:deps` با کد خطا خارج می‌شود.
+
+دستور `php pinoox doctor` نیز وابستگی‌ها، لینک‌های `transport`، چرخه وابستگی در سطح پلتفرم، و خطای اسلش ابتدایی در `auth.client.endpoints` را بررسی می‌کند:
+
+```bash
+php pinoox doctor platform
+php pinoox doctor com_my_addon
+```
+
+---
+
 ## مستندات مرتبط
 
 - [مرجع app.php](./app-manifest.md)

@@ -113,6 +113,36 @@ Multi-word resource names. Use to share or override a single resource.
 
 ---
 
+## Inheriting `auth.client` from the auth provider
+
+When a consumer app delegates authentication via `transport` (for example `'transport' => ['user' => 'com_acme_account']`), **`AuthConfig::forClient()`** automatically inherits any associative `auth.client` map (`loginUrl`, `baseUrl`, `endpoints`, …) defined on the provider app and defaults `strategy` to `'remote'`.
+
+Provider app (`com_acme_account/app.php`):
+
+```php
+'auth' => [
+    'mode' => 'jwt',
+    'key' => 'acme_ecosystem',
+    'client' => [
+        'loginUrl' => '/account/login',
+        'baseUrl' => '/account/api/v1/auth',
+        'endpoints' => ['login' => 'login', 'logout' => 'logout', 'me' => 'get'],
+    ],
+],
+```
+
+Consumer app (`com_acme_shop/app.php`) — no need to duplicate `mode`, `key`, `baseUrl`, or `endpoints`:
+
+```php
+'depends' => ['com_acme_account'],
+'transport' => [
+    'user' => 'com_acme_account',
+],
+// Optional: override only a single field, or set 'auth' => ['client' => false] to opt out
+```
+
+---
+
 ## Code API
 
 ```php

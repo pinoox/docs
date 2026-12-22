@@ -29,6 +29,29 @@ pinx migrate:create posts
 pinx migrate
 ```
 
+### Multi-app dependency-ordered migrations
+
+When working on a multi-app platform, you can run or inspect migrations across multiple apps in topological `depends` order:
+
+```bash
+# Migrate platform + all installed apps in dependency order
+php pinoox migrate --all
+php pinoox migrate all
+
+# Migrate a specific subset of apps in dependency order
+php pinoox migrate --apps=com_acme_account,com_acme_catalog,com_acme_market
+
+# Show migration status across platform and all apps in one table
+php pinoox migrate:status --all
+php pinoox migrate:status --apps=com_acme_account,com_acme_market
+
+# Reset in reverse dependency order (dependents first, platform last)
+php pinoox migrate --all --reset
+
+# Keep going if one package fails during batch runs
+php pinoox migrate --all --continue-on-error
+```
+
 Open the generated file, add columns, then run migrate. History is stored in the platform `history` table (`pinx_history`) per package.
 
 Aliases for create: `mg:create`, `mg:make`, `make:migration`.

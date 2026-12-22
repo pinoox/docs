@@ -242,6 +242,27 @@ Use `depends` + `use_app()` for reading host resources from an independent app.
 
 ---
 
+## Inspecting the dependency graph (`app:deps` & `doctor`)
+
+Inspect declared `depends`, reverse dependents (`Required by`), `transport` links, and the resolved topological install/migration order from CLI:
+
+```bash
+php pinoox app:deps
+php pinoox app:deps com_my_addon
+php pinoox app:deps --json
+```
+
+`app:deps` exits with a non-zero status if any required dependency is missing/outdated, a `transport` target app is missing, or a circular dependency is detected.
+
+`php pinoox doctor` also validates app dependencies, `transport` targets, circular dependency cycles (in `platform` scope), and leading `/` mistakes in `auth.client.endpoints`:
+
+```bash
+php pinoox doctor platform
+php pinoox doctor com_my_addon
+```
+
+---
+
 ## Related docs
 
 - [app.php manifest](./app-manifest.md)

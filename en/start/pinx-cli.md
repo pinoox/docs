@@ -226,6 +226,38 @@ pinx dev --port=8002
 
 ---
 
+## Multi-App Workspace Commands (`pinx ws:*`)
+
+When you keep multiple related Pinoox apps side-by-side in one folder (or inside a platform's `apps/` directory), `pinx` automatically detects the workspace and lets you inspect or run commands across all apps in topological `depends` order:
+
+```bash
+# List all apps in the workspace with version, frontend stack, depends, and transport
+pinx ws:ls
+pinx workspace:list --json
+
+# Inspect dependency graph, topological order, missing/circular dependencies, and transport links
+pinx ws:deps
+pinx workspace:deps --json
+
+# Run a command across all (or selected) apps in dependency order
+pinx ws:run test
+pinx ws:run --dry-run migrate
+pinx ws:run --apps=com_app_a,com_app_b --reverse --shell -- git status -s
+pinx ws:run --shell --theme -- pnpm build
+```
+
+You can also place an optional `pinx.workspace.json` file in the workspace root to declare explicit paths or globs:
+
+```json
+{
+  "apps": ["com_acme_*"]
+}
+```
+
+Single-app and platform shorthands (`pinx migrate:st`, `pinx fe:b`, `pinx fe:i`, `pinx fe:dev:apps`, `pinx dr`, `pinx app:deps`) also forward seamlessly to `php pinoox` when run inside a platform tree.
+
+---
+
 ## Pinx Inspector
 
 When `pinoox/pinx-inspector` is installed in `require-dev`, `pinx dev` exposes a local dashboard on the same server:
