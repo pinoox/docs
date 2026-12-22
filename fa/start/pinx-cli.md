@@ -243,15 +243,39 @@ pinx ws:run test
 pinx ws:run --dry-run migrate
 pinx ws:run --apps=com_app_a,com_app_b --reverse --shell -- git status -s
 pinx ws:run --shell --theme -- pnpm build
+
+# همگام‌سازی ساختار Single-App، لینک اپ‌های هم‌جوار، تنظیمات مشترک env و ران‌تایم gateway
+pinx ws:sync
+
+# اجرای همزمان چند اپ مرتبط روی لوکال
+pinx ws:dev
+pinx ws:dev --apps=com_acme_account,com_acme_developer,com_acme_market
+pinx ws:dev --mode=ports --apps=com_acme_account,com_acme_market
+pinx ws:dev --no-frontend
 ```
 
-در صورت نیاز می‌توانید یک فایل اختیاری `pinx.workspace.json` در ریشه Workspace قرار دهید:
+با قرار دادن یک فایل مرکزی **`pinx.workspace.json`** در ریشه Workspace می‌توانید ساختار کل اکوسیستم، مسیر (`route`) و پورت اختصاصی هر اپ و تنظیمات مشترک لوکال را تعریف کنید:
 
 ```json
 {
-  "apps": ["com_acme_*"]
+  "name": "my-ecosystem",
+  "mode": "gateway",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "shared_env": {
+    "APP_ENV": "development",
+    "DB_CONNECTION": "devdb"
+  },
+  "apps": {
+    "com_acme_hub": { "path": "com_acme_hub", "route": "/", "port": 8001, "vite_port": 5171 },
+    "com_acme_account": { "path": "com_acme_account", "route": "/account", "port": 8002, "vite_port": 5172 },
+    "com_acme_market": { "path": "com_acme_market", "route": "/market", "port": 8003, "vite_port": 5173 }
+  }
 }
 ```
+
+- **حالت `gateway` (پیشنهادی برای اپ‌های دارای احراز هویت مشترک):** یک سرور PHP واحد روی `http://127.0.0.1:8000` بالا می‌آورد که هر اپ را روی `route` خودش (`/`, `/account`, `/market`) سرو می‌کند و همزمان Vite HMR را برای اپ‌های انتخابی اجرا می‌کند — کوکی‌ها، `localStorage` و آدرس‌های نسبی مثل `/account/login` بدون نیاز به تنظیم CORS کار می‌کنند.
+- **حالت `ports` (`--mode=ports`):** هر اپ انتخابی را روی پورت اختصاصی خودش (`8001`, `8002`, `8003`) همراه با `AppDevRegistry` اجرا می‌کند.
 
 میانبرهای رایج `pinx` (`pinx migrate:st`، `pinx fe:b`، `pinx fe:i`، `pinx fe:dev:apps`، `pinx dr`، `pinx app:deps`) در محیط پلتفرم نیز به‌طور خودکار به دستور معادل `php pinoox` تبدیل و فوروارد می‌شوند.
 

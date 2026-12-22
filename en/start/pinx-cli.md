@@ -244,15 +244,39 @@ pinx ws:run test
 pinx ws:run --dry-run migrate
 pinx ws:run --apps=com_app_a,com_app_b --reverse --shell -- git status -s
 pinx ws:run --shell --theme -- pnpm build
+
+# Sync Single-App infrastructure, sibling app links, shared env, and local gateway runtime
+pinx ws:sync
+
+# Start multiple related Single-Apps together
+pinx ws:dev
+pinx ws:dev --apps=com_acme_account,com_acme_developer,com_acme_market
+pinx ws:dev --mode=ports --apps=com_acme_account,com_acme_market
+pinx ws:dev --no-frontend
 ```
 
-You can also place an optional `pinx.workspace.json` file in the workspace root to declare explicit paths or globs:
+Place a central **`pinx.workspace.json`** in the workspace root to declare the workspace structure, shared dev env, mount routes, and per-app ports:
 
 ```json
 {
-  "apps": ["com_acme_*"]
+  "name": "my-ecosystem",
+  "mode": "gateway",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "shared_env": {
+    "APP_ENV": "development",
+    "DB_CONNECTION": "devdb"
+  },
+  "apps": {
+    "com_acme_hub": { "path": "com_acme_hub", "route": "/", "port": 8001, "vite_port": 5171 },
+    "com_acme_account": { "path": "com_acme_account", "route": "/account", "port": 8002, "vite_port": 5172 },
+    "com_acme_market": { "path": "com_acme_market", "route": "/market", "port": 8003, "vite_port": 5173 }
+  }
 }
 ```
+
+- **`gateway` mode (recommended for shared-auth ecosystems):** runs one shared PHP server on `http://127.0.0.1:8000` routing every app by `route` (`/`, `/account`, `/market`) plus parallel Vite HMR for selected apps — same-origin cookies, `localStorage`, and relative URLs like `/account/login` work with zero CORS/proxy setup.
+- **`ports` mode (`--mode=ports`):** runs each selected app on its own `port` (`8001`, `8002`, `8003`) with `AppDevRegistry` service discovery.
 
 Single-app and platform shorthands (`pinx migrate:st`, `pinx fe:b`, `pinx fe:i`, `pinx fe:dev:apps`, `pinx dr`, `pinx app:deps`) also forward seamlessly to `php pinoox` when run inside a platform tree.
 
