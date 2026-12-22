@@ -250,8 +250,10 @@ pinx ws:sync
 # اجرای همزمان چند اپ مرتبط روی لوکال
 pinx ws:dev
 pinx ws:dev --apps=com_acme_account,com_acme_developer,com_acme_market
+pinx ws:dev --apps=com_acme_account,com_acme_developer,com_acme_market --install
 pinx ws:dev --mode=ports --apps=com_acme_account,com_acme_market
 pinx ws:dev --no-frontend
+pinx ws:dev --verbose-vite
 ```
 
 با قرار دادن یک فایل مرکزی **`pinx.workspace.json`** در ریشه Workspace می‌توانید ساختار کل اکوسیستم، مسیر (`route`) و پورت اختصاصی هر اپ و تنظیمات مشترک لوکال را تعریف کنید:

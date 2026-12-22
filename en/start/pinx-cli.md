@@ -251,8 +251,10 @@ pinx ws:sync
 # Start multiple related Single-Apps together
 pinx ws:dev
 pinx ws:dev --apps=com_acme_account,com_acme_developer,com_acme_market
+pinx ws:dev --apps=com_acme_account,com_acme_developer,com_acme_market --install
 pinx ws:dev --mode=ports --apps=com_acme_account,com_acme_market
 pinx ws:dev --no-frontend
+pinx ws:dev --verbose-vite
 ```
 
 Place a central **`pinx.workspace.json`** in the workspace root to declare the workspace structure, shared dev env, mount routes, and per-app ports:
