@@ -256,22 +256,24 @@ pinx ws:dev --no-frontend
 pinx ws:dev --verbose-vite
 ```
 
-با قرار دادن یک فایل مرکزی **`pinx.workspace.json`** در ریشه Workspace می‌توانید ساختار کل اکوسیستم، مسیر (`route`) و پورت اختصاصی هر اپ و تنظیمات مشترک لوکال را تعریف کنید:
+کافی است یک فایل ساده **`pinx.workspace.json`** در ریشه Workspace قرار دهید — همه اپ‌های هم‌جوار، مسیرها (`/account`، `/market` و ...)، پورت‌ها (`8001`، `8002` و ...)، پورت‌های Vite HMR و DevDB مشترک به‌صورت خودکار تشخیص داده می‌شوند:
 
 ```json
 {
   "name": "my-ecosystem",
-  "mode": "gateway",
-  "host": "127.0.0.1",
-  "port": 8000,
-  "shared_env": {
-    "APP_ENV": "development",
-    "DB_CONNECTION": "devdb"
-  },
+  "root": "com_acme_hub"
+}
+```
+
+فقط در صورت نیاز به تغییر پیش‌فرض‌ها می‌توانید `mode`، `port`، `domain`، `routes`، `exclude`، `shared_env` یا تنظیمات اختصاصی هر اپ را اضافه کنید:
+
+```json
+{
+  "name": "my-ecosystem",
+  "root": "com_acme_hub",
   "apps": {
-    "com_acme_hub": { "path": "com_acme_hub", "route": "/", "port": 8001, "vite_port": 5171 },
-    "com_acme_account": { "path": "com_acme_account", "route": "/account", "port": 8002, "vite_port": 5172 },
-    "com_acme_market": { "path": "com_acme_market", "route": "/market", "port": 8003, "vite_port": 5173 }
+    "com_acme_account": "/auth",
+    "com_acme_market": { "port": 8090, "vite_port": 5260 }
   }
 }
 ```

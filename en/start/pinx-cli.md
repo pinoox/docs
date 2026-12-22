@@ -257,22 +257,24 @@ pinx ws:dev --no-frontend
 pinx ws:dev --verbose-vite
 ```
 
-Place a central **`pinx.workspace.json`** in the workspace root to declare the workspace structure, shared dev env, mount routes, and per-app ports:
+Place a minimal **`pinx.workspace.json`** in the workspace root — sibling apps, routes (`/account`, `/market`, …), standalone ports (`8001`, `8002`, …), Vite HMR ports, and shared DevDB are all detected automatically:
 
 ```json
 {
   "name": "my-ecosystem",
-  "mode": "gateway",
-  "host": "127.0.0.1",
-  "port": 8000,
-  "shared_env": {
-    "APP_ENV": "development",
-    "DB_CONNECTION": "devdb"
-  },
+  "root": "com_acme_hub"
+}
+```
+
+Override only what differs from convention (optional `mode`, `port`, `domain`, `routes`, `exclude`, `shared_env`, or per-app `apps` overrides):
+
+```json
+{
+  "name": "my-ecosystem",
+  "root": "com_acme_hub",
   "apps": {
-    "com_acme_hub": { "path": "com_acme_hub", "route": "/", "port": 8001, "vite_port": 5171 },
-    "com_acme_account": { "path": "com_acme_account", "route": "/account", "port": 8002, "vite_port": 5172 },
-    "com_acme_market": { "path": "com_acme_market", "route": "/market", "port": 8003, "vite_port": 5173 }
+    "com_acme_account": "/auth",
+    "com_acme_market": { "port": 8090, "vite_port": 5260 }
   }
 }
 ```
