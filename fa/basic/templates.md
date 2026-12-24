@@ -128,7 +128,9 @@ php pinoox fe spark dev
 
 ## cache قالب
 
-پس از deploy:
+در محیط production (`APP_ENV=prod` / `APP_DEBUG=false`)، پینوکس به‌صورت خودکار کش کامپایل‌شدهٔ Twig روی دیسک را در مسیر `storage/cache/twig/` فعال کرده و حالت debug قالب را خاموش می‌کند تا رندر صفحات با بیشترین سرعت انجام شود.
+
+همچنین پس از deploy می‌توانید کش قالب‌ها را از پیش بسازید:
 
 ```bash
 php pinoox cache:build com_acme_shop --only=twig

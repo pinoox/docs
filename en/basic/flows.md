@@ -189,6 +189,8 @@ In the API manifest use the key **`manager.auth`**:
 ],
 ```
 
+> **Nested alias merging & auto theme aliases:** Nested alias groups (such as `manager.*` or `theme.*`) are recursively deep-merged when registered across `app.php`, `boot.php`, or Sub-Apps, so adding a new alias under an existing group never overwrites sibling entries. Additionally, any context declared under `theme-contexts` in `app.php` automatically registers its `theme.{context}` alias.
+
 ---
 
 ## Apply Flow to a route

@@ -68,9 +68,11 @@ return [
         ],
     ],
 
-    'alias' => array_merge([
+    'alias' => [
         'auth' => AuthFlow::class,
-    ], theme_flow_aliases(['site', 'panel'])),
+    ],
+    // نکته: aliasهای theme.site و theme.panel در Pincore >= 3.15 به‌صورت خودکار
+    // از روی `theme-contexts` ثبت می‌شوند. استفاده از theme_flow_aliases() اختیاری است.
 ];
 ```
 
@@ -195,7 +197,9 @@ ThemeStack::resolve();    // با احترام به کانتکست فعال
 
 ## هلپر aliasهای Flow
 
-`theme_flow_aliases()` ورودی‌های تو در توی alias برای `app.php` می‌سازد:
+از **Pincore 3.15** به بعد، aliasهای `theme.{context}` برای تمام کلیدهای تعریف‌شده در `theme-contexts` داخل `app.php` **به‌صورت خودکار ثبت می‌شوند** (مثلاً `theme.site` و `theme.panel`).
+
+هلپر `theme_flow_aliases()` همچنان برای ثبت صریح یا بازنویسی (override) در دسترس است:
 
 ```php
 theme_flow_aliases(['site', 'panel']);
@@ -203,7 +207,9 @@ theme_flow_aliases(['site', 'panel']);
 // نام Flow روی مسیر: theme.site, theme.panel
 ```
 
-داخل `'alias'` ادغام کنید. بدون alias، `flows: ['theme.panel']` / `collection(context: 'panel')` کلاس فلو را پیدا نمی‌کند.
+aliasهای تو در توی `theme.*` به‌صورت بازگشتی (deep-merge) با کلید `'alias'` ادغام می‌شوند تا aliasهای سفارشی زیر گروه `'theme'` حفظ شوند.
+
+> **ایزوله‌سازی در Sub-App:** متد `ThemeContext::active()` به‌صورت خودکار به `theme-context` اپ فعال برمی‌گردد تا کانتکست اپ میزبان به زیر‌برنامه (Sub-App) نشت نکند.
 
 ---
 

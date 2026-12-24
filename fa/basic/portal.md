@@ -118,6 +118,8 @@ php pinoox portal:update PriceCalculator -p com_acme_shop
 - منطق business در `Component/` بماند؛ Portal فقط واسط است
 - بعد از افزودن متد جدید به Component، `portal:update` بزنید
 - Portal هسته را مستقیم edit نکنید؛ در `apps/{package}/Portal/` توسعه دهید
+- پورتال‌های سطح اپ (`Path`، `Url`، `View` و ...) در اولین فراخوانی به‌صورت خودکار ثبت (lazy auto-register) و به‌ازای هر اسکوپ اپ کش می‌شوند؛ بنابراین هنگام جابه‌جایی بین اپ‌ها یا اجرای Sub-App نیازی به فراخوانی دستی برای آماده‌سازی آن‌ها نیست
+- در محیط production (`APP_ENV=prod`)، ردیابی محل فراخوانی (call-site diagnostics) به‌صورت خودکار غیرفعال می‌شود تا سرعت اجرای Portal نزدیک به فراخوانی مستقیم باشد
 
 ---
 

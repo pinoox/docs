@@ -68,9 +68,12 @@ return [
         ],
     ],
 
-    'alias' => array_merge([
+    'alias' => [
         'auth' => AuthFlow::class,
-    ], theme_flow_aliases(['site', 'panel'])),
+    ],
+    // Note: theme.site and theme.panel aliases are registered automatically
+    // from `theme-contexts` (Pincore >= 3.15). Explicit theme_flow_aliases()
+    // is optional and only needed to override defaults.
 ];
 ```
 
@@ -195,7 +198,9 @@ ThemeStack::resolve();    // respects active context
 
 ## Flow aliases helper
 
-`theme_flow_aliases()` builds nested alias entries for `app.php`:
+Starting in **Pincore 3.15**, `theme.{context}` flow aliases are **automatically registered** for every key declared under `theme-contexts` in `app.php` (for example `theme.site`, `theme.panel`).
+
+`theme_flow_aliases()` remains available when you want to register or override aliases explicitly:
 
 ```php
 theme_flow_aliases(['site', 'panel']);
@@ -203,7 +208,9 @@ theme_flow_aliases(['site', 'panel']);
 // Route flow names: theme.site, theme.panel
 ```
 
-Merge into `'alias'`. Without aliases, `flows: ['theme.panel']` / `collection(context: 'panel')` cannot resolve the flow class.
+Nested `theme.*` aliases are recursively deep-merged with any explicit `'alias'` entries, so custom aliases under `'theme'` are preserved.
+
+> **Sub-App isolation:** `ThemeContext::active()` automatically falls back to the active app's own `theme-context`, preventing a host app's active context from leaking into a mounted Sub-App.
 
 ---
 

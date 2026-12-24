@@ -128,7 +128,9 @@ See [Frontend & Vite](./frontend-vite.md) for env variables, [@pinooxhq/vite-plu
 
 ## Template cache
 
-After deploy:
+In production (`APP_ENV=prod` / `APP_DEBUG=false`), Pinoox automatically enables Twig's compiled PHP disk cache under `storage/cache/twig/` and disables Twig debug mode for fast template rendering.
+
+You can also pre-warm compiled templates after deploy:
 
 ```bash
 php pinoox cache:build com_acme_shop --only=twig

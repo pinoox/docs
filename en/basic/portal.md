@@ -118,6 +118,8 @@ php pinoox portal:update PriceCalculator -p com_acme_shop
 - Keep business logic in `Component/`; the Portal is only a facade
 - After adding methods to a Component, run `portal:update`
 - Do not edit core Portals directly; extend under `apps/{package}/Portal/`
+- App-scoped Portals (`Path`, `Url`, `View`, etc.) auto-register lazily on first call and cache their resolved instance per app scope, so you never need manual warm-up calls when switching apps or executing Sub-Apps
+- In production (`APP_ENV=prod`), Portal call-site debug tracking is automatically disabled for near-native dispatch performance
 
 ---
 
